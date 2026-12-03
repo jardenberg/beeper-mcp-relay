@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.1] - 2026-12-03
+
+### Changed
+
+- Expanded the README with the original cross-device goal, the observed direct-connection failures, and the version-specific OAuth callback incompatibility.
+- Explained the complete phone-to-ChatGPT-to-Mac request path, with a sequence diagram and the two authentication boundaries.
+- Documentation release with updated package/version metadata. The tool catalog and operational behavior are unchanged from 1.1.0.
+
 ## [1.1.0] - 2026-12-03
 
 ### Added
