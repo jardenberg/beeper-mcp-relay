@@ -306,8 +306,8 @@ export default {
         version: APP_VERSION,
         date: "2026-12-03",
         changes: [
-          "Portable macOS installer and public release packages",
-          "Authenticated adapters and verifiable MCP response support",
+          "Expanded the original cross-device goal and direct-connection diagnosis",
+          "Explained the phone-to-ChatGPT-to-Mac request path and authentication boundaries",
         ],
       });
     if (path === "/")
