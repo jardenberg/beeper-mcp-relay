@@ -1,0 +1,15 @@
+node_modules/
+dist/
+artifacts/
+*.tgz
+*.zip
+.env*
+!.env.example
+.dev.vars*
+config.json
+*.jwk
+*.pem
+*.log
+.DS_Store
+.wrangler/
+.openai/

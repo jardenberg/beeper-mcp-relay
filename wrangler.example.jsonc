@@ -1,0 +1,11 @@
+{
+  "name": "beeper-mcp-relay",
+  "main": "dist/server/index.js",
+  "compatibility_date": "2026-12-01",
+  "vars": {
+    "AUTH_MODE": "bearer",
+    "BEEPER_AGENT_URL": "https://your-mac.example.ts.net",
+    "CANONICAL_ORIGIN": "https://your-relay.example.com",
+    "SERVER_OPERATOR": "Your name"
+  }
+}
