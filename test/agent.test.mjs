@@ -5,6 +5,35 @@ import { createServer, BeeperRPC } from "../agent/service.mjs";
 import { mkdtemp, writeFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import http from "node:http";
+
+test("malformed HTTP request targets do not terminate the service", async () => {
+  const server = createServer({ secret: "x".repeat(64) });
+  server.listen(0, "127.0.0.1");
+  await once(server, "listening");
+  try {
+    const status = await new Promise((resolve, reject) => {
+      const request = http.request(
+        { hostname: "127.0.0.1", port: server.address().port, path: "//[" },
+        (response) => {
+          response.resume();
+          resolve(response.statusCode);
+        },
+      );
+      request.on("error", reject);
+      request.end();
+    });
+    assert.equal(status, 400);
+    assert.equal(
+      (await fetch(`http://127.0.0.1:${server.address().port}/bridge/health`))
+        .status,
+      401,
+    );
+  } finally {
+    server.closeAllConnections();
+    server.close();
+  }
+});
 
 test("agent blocks direct API proxy, browser origins and writes in read-only mode", async () => {
   let calls = 0;

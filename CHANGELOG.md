@@ -21,6 +21,7 @@
 ### Fixed
 
 - Handled CLI stdin failures and terminated command children together on timeout.
+- Rejected malformed HTTP request targets without terminating the local service.
 - Disabled native Beeper API passthrough by default for new installations.
 
 ## [1.0.0] - 2026-12-02

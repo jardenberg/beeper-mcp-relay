@@ -167,7 +167,13 @@ export function createServer({
       sendJSON(response, 403, { error: "Origin not allowed." });
       return;
     }
-    const path = new URL(request.url, "http://localhost").pathname;
+    let path;
+    try {
+      path = new URL(request.url, "http://localhost").pathname;
+    } catch {
+      sendJSON(response, 400, { error: "Invalid request target." });
+      return;
+    }
     if (!path.startsWith("/bridge/")) {
       if (!proxyBeeper) return sendJSON(response, 404, { error: "Not found." });
       // Optional compatibility for existing Beeper native OAuth endpoints.

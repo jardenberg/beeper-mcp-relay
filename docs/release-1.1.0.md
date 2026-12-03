@@ -6,7 +6,7 @@ Date 2026-12-03. Public project name Beeper MCP Relay. Scope is an installable c
 
 | Check | Surface | Result |
 | --- | --- | --- |
-| Authentication, input validation, read-only enforcement, protocol negotiation, process lifecycle and signatures | Node.js 24 on Linux | 11 tests passed |
+| Authentication, input validation, read-only enforcement, protocol negotiation, process lifecycle and signatures | Node.js 24 on Linux | 12 tests passed |
 | All current positive and negative Verifiable MCP vectors | Reference Node and Python verifiers | 9 cases passed in each verifier |
 | Dependency advisory check | `npm audit` | Zero reported vulnerabilities at qualification time |
 | Package contents | npm tarball | Checked for private config, deployment identifiers, private keys and machine-specific paths |
